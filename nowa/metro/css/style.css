@@ -1,0 +1,257 @@
+/* ===== Fonty (lokalnie, Overpass variable, latin + latin-ext) ===== */
+@font-face {
+  font-family: "Overpass"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(../fonts/overpass-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Overpass"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(../fonts/overpass-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #14171c;
+  --ink-2: #4a505a;
+  --paper: #ffffff;
+  --tint: #f3f4f6;
+  --rule: #d5d8dd;
+  --ghost: #e3e5e9;
+  --ci: #c8102e;     /* CI/CD i release */
+  --infra: #0057b8;  /* infrastruktura i chmura */
+  --py: #00704a;     /* Python i web */
+  --sec: #6f2da8;    /* bezpieczeństwo */
+  --edu: #6b7280;    /* wykształcenie */
+  --sign: #102a54;   /* granat tablic */
+  --strip: 200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.55 "Overpass", "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; font-weight: 800; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.l-pl .en, .l-en .pl { display: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; }
+
+/* ===== Układ ===== */
+.page {
+  max-width: 1480px; margin: 0 auto; padding: 0 40px;
+  display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 56px;
+}
+
+/* ===== Lewy bok: legenda ===== */
+.legend-in { position: sticky; top: 0; padding: 32px 0 32px; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; }
+.lang { display: flex; gap: 0; margin-bottom: 22px; }
+.lang button {
+  border: 2px solid var(--ink); background: #fff; padding: .2rem .7rem .05rem; font-weight: 700; cursor: pointer; font-size: .85rem;
+}
+.lang button + button { border-left: 0; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.portrait { margin: 0 0 18px; width: 216px; aspect-ratio: 1; border-radius: 50%; border: 8px solid var(--ink); overflow: hidden; background: var(--tint); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.id h1 { font-size: 2rem; letter-spacing: -.01em; }
+.id .role { font-weight: 700; margin-top: .35rem; font-size: 1.05rem; }
+.id .now { color: var(--ink-2); font-size: .95rem; }
+
+.key { margin-top: 28px; padding-top: 18px; border-top: 3px solid var(--ink); }
+.lbl { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+.key-hint { font-size: .82rem; color: var(--ink-2); margin: .3rem 0 .7rem; line-height: 1.4; }
+.lines li + li { margin-top: 4px; }
+.lines button {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+  background: none; border: 0; padding: 6px 6px 4px; font-weight: 700; font-size: .95rem; line-height: 1.25; border-radius: 4px;
+}
+.lines button:hover, .lines button[aria-pressed="true"] { background: var(--tint); }
+.sw { flex: none; width: 34px; height: 8px; border-radius: 4px; display: block; }
+.sw-ci { background: var(--ci); } .sw-infra { background: var(--infra); } .sw-py { background: var(--py); }
+.sw-sec { background: var(--sec); } .sw-edu { background: var(--edu); height: 6px; }
+.symbols { display: flex; gap: 18px; margin-top: 12px; font-size: .8rem; color: var(--ink-2); flex-wrap: wrap; }
+.symbols li { display: flex; align-items: center; gap: 7px; }
+.sym-st { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; }
+.sym-hub { width: 30px; height: 14px; border-radius: 7px; border: 3px solid var(--ink); background: #fff; }
+
+.facts { margin: 26px 0 0; padding-top: 16px; border-top: 3px solid var(--ink); font-size: .9rem; }
+.facts dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--ink-2); margin-top: 8px; }
+.facts dd { margin: 0; }
+.ph { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; background: #fff4c2; padding: 0 .25rem; display: inline-block; }
+
+/* ===== Środek: mapa ===== */
+.map { padding: 40px 0 0; min-width: 0; }
+.map-head { padding-bottom: 28px; margin-bottom: 36px; border-bottom: 3px solid var(--ink); }
+.kicker { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; color: var(--ink-2); }
+.map-head h2 { font-size: 2.6rem; margin: .35rem 0 .7rem; letter-spacing: -.015em; }
+.lead { font-size: 1.15rem; line-height: 1.6; max-width: 40em; }
+
+.route { position: relative; padding-bottom: 72px; }
+.map-svg { position: absolute; left: 0; top: 0; width: var(--strip); height: 100%; overflow: visible; }
+.stops { position: relative; padding-left: calc(var(--strip) + 18px); }
+.stop { position: relative; transition: opacity .2s; }
+.stop p { max-width: 38em; }
+.station, .hub { padding: 26px 0 30px; }
+.duty { padding: 12px 0 16px; }
+.stop h3 { font-size: 1.55rem; letter-spacing: -.01em; }
+.hub h3 { font-size: 2.1rem; }
+.stop h4 { font-size: 1.08rem; font-weight: 800; }
+.stop h4::before { /* krótka kreska w kolorze linii przy nazwie stacji */
+  content: ""; display: inline-block; width: 14px; height: 5px; border-radius: 3px; margin: 0 8px .22em 0; background: var(--c, var(--ink));
+}
+.duty[data-line="ci"] { --c: var(--ci); } .duty[data-line="infra"] { --c: var(--infra); }
+.duty[data-line="py"] { --c: var(--py); } .duty[data-line="sec"] { --c: var(--sec); }
+.duty p { color: #2a2f37; margin-top: 2px; font-size: 1rem; }
+.when {
+  display: inline-block; font-weight: 800; font-size: .95rem; letter-spacing: .02em;
+  border: 2px solid var(--ink); padding: .12rem .5rem 0; margin: .5rem 0 .55rem; border-radius: 3px;
+}
+.hub .when { background: var(--ink); color: #fff; }
+.role-at { font-weight: 700; font-size: 1.1rem; margin-top: .25rem; }
+.hub .role-at + .when { margin-top: .4rem; }
+.hub p:not(.when):not(.role-at):not(.tech-inline) { font-size: 1.02rem; }
+.tech-inline { font-size: .88rem; color: var(--ink-2); margin-top: .5rem; }
+.stop.here h3, .stop.here h4 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--c, var(--ink)); }
+
+/* SVG mapy */
+.trk { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ghost { stroke: var(--ghost); }
+.ln { transition: opacity .2s; }
+.ln-ci { stroke: var(--ci); } .ln-infra { stroke: var(--infra); } .ln-py { stroke: var(--py); }
+.ln-sec { stroke: var(--sec); } .ln-edu { stroke: var(--edu); }
+.st { fill: #fff; stroke: #b9bdc4; transition: stroke .25s, opacity .2s; }
+.st.lit { stroke: var(--ink); }
+.yr { font: 800 11px "Overpass", Arial, sans-serif; fill: var(--ink-2); letter-spacing: .04em; }
+
+/* Wyróżnienie linii z legendy */
+.page[data-hl] .ln, .page[data-hl] .st, .page[data-hl] .stop, .page[data-hl] .sk li { opacity: .14; }
+.page[data-hl="ci"] .ln-ci, .page[data-hl="infra"] .ln-infra, .page[data-hl="py"] .ln-py,
+.page[data-hl="sec"] .ln-sec, .page[data-hl="edu"] .ln-edu,
+.page[data-hl="ci"] .st-ci, .page[data-hl="infra"] .st-infra, .page[data-hl="py"] .st-py,
+.page[data-hl="sec"] .st-sec, .page[data-hl="edu"] .st-edu,
+.page[data-hl="ci"] [data-line~="ci"], .page[data-hl="infra"] [data-line~="infra"],
+.page[data-hl="py"] [data-line~="py"], .page[data-hl="sec"] [data-line~="sec"], .page[data-hl="edu"] [data-line~="edu"] { opacity: 1; }
+.page[data-hl] .lines button { opacity: 1; }
+
+/* ===== Umiejętności, poza pracą ===== */
+.skills, .outside { padding: 34px 0 10px; border-top: 3px solid var(--ink); }
+.skills h2, .outside h2 { font-size: 2rem; margin-bottom: .5rem; }
+.note { color: var(--ink-2); font-size: .95rem; max-width: 40em; }
+.level { margin-top: 22px; }
+.level h3 { font-size: 1.2rem; }
+.lv-desc { font-size: .92rem; color: var(--ink-2); margin: .15rem 0 .6rem; }
+.sk { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk li {
+  display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); border-radius: 18px;
+  padding: .22rem .8rem .08rem .55rem; font-weight: 700; font-size: .95rem; background: #fff; transition: opacity .2s;
+}
+.sk li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c, #fff); border: 2px solid var(--c, var(--ink)); }
+.sk li[data-line="ci"] { --c: var(--ci); } .sk li[data-line="infra"] { --c: var(--infra); }
+.sk li[data-line="py"] { --c: var(--py); } .sk li[data-line="sec"] { --c: var(--sec); }
+.skills > .note:last-child { margin-top: 22px; }
+.outside { margin-top: 30px; }
+.outside p + p { margin-top: .6rem; }
+
+/* ===== Prawy bok: tablica przystankowa ===== */
+.board-in { position: sticky; top: 32px; margin-top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: thin;
+  border: 3px solid var(--sign); border-radius: 6px; background: #fff; }
+.board-top { background: var(--sign); color: #fff; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; padding: 10px 16px 7px; }
+.bd { padding: 16px 18px 18px; }
+.bd-lbl { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; color: var(--ink-2); }
+.bd-name { font-size: 1.85rem; font-weight: 800; line-height: 1.1; margin-top: .2rem; letter-spacing: -.01em; }
+.bd-when { font-weight: 800; margin-top: .45rem; font-size: 1rem; }
+.bd-role { font-weight: 700; font-size: .95rem; }
+.bd-lines { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .7rem; }
+.badge { color: #fff; font-size: .8rem; font-weight: 800; padding: .18rem .55rem .04rem; border-radius: 4px; letter-spacing: .02em; }
+.b-ci { background: var(--ci); } .b-infra { background: var(--infra); } .b-py { background: var(--py); }
+.b-sec { background: var(--sec); } .b-edu { background: var(--edu); }
+.bd-what { margin-top: .8rem; font-size: .95rem; line-height: 1.5; }
+.bd-h { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; margin: 1rem 0 .45rem; color: var(--ink-2); }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.tools li { display: flex; align-items: center; gap: 8px; font-size: .9rem; padding: 3px 4px 1px; border-radius: 3px; transition: background .2s, opacity .2s; }
+.tools img, .tools .mono { width: 18px; height: 18px; flex: none; }
+.tools .mono { font: 800 9px/18px "Overpass", Arial, sans-serif; text-align: center; border: 1.5px solid var(--ink); border-radius: 3px; font-style: normal; }
+.tools.focus li { opacity: .4; }
+.tools.focus li.hit { opacity: 1; background: var(--tint); font-weight: 800; }
+.bd-next { margin-top: 1rem; padding-top: .7rem; border-top: 2px solid var(--rule); font-size: .88rem; color: var(--ink-2); }
+.bd-next b { color: var(--ink); }
+
+footer { max-width: 1480px; margin: 40px auto 0; padding: 20px 40px 40px; font-size: .85rem; color: var(--ink-2); }
+
+/* ===== Szerokości ===== */
+@media (min-width: 1200px) {
+  .tech-inline { display: none; }
+}
+@media (max-width: 1199px) {
+  .page { grid-template-columns: 260px minmax(0, 1fr); gap: 40px; }
+  .board { display: none; }
+}
+@media (max-width: 860px) {
+  :root { --strip: 84px; }
+  body { font-size: 16px; }
+  .page { display: block; padding: 0 18px; }
+  .legend-in { position: static; max-height: none; padding: 20px 0 8px; }
+  .who { display: flex; gap: 16px; align-items: center; }
+  .portrait { width: 124px; flex: none; border-width: 6px; margin: 0; }
+  .id h1 { font-size: 1.55rem; }
+  .id .role { font-size: .95rem; }
+  .key { margin-top: 20px; }
+  .lines { display: grid; grid-template-columns: 1fr; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; }
+  .facts dt { margin: 0; }
+  .map { padding-top: 26px; }
+  .map-head h2 { font-size: 1.9rem; }
+  .lead { font-size: 1.02rem; }
+  .stops { padding-left: calc(var(--strip) + 8px); }
+  .stop h3 { font-size: 1.3rem; }
+  .hub h3 { font-size: 1.65rem; }
+  .stop h4 { font-size: 1rem; }
+  .stop h4::before { display: none; }
+  .duty p, .hub p:not(.when):not(.role-at):not(.tech-inline) { font-size: .95rem; }
+  footer { padding: 20px 18px 30px; }
+}
+
+/* ===== Ruch ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ===== Wydruk ===== */
+@media print {
+  @page { margin: 14mm 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 10.5pt; }
+  .skip, .lang, .key-hint, .board, footer, .symbols { display: none !important; }
+  .page { display: block; padding: 0; max-width: none; }
+  .legend-in { position: static; max-height: none; overflow: visible; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .who { display: flex; gap: 14px; align-items: center; grid-column: 1 / -1; }
+  .portrait { width: 90px; border-width: 4px; margin: 0; }
+  .key, .facts { margin-top: 10px; padding-top: 8px; border-top-width: 2px; }
+  .lines button { padding: 1px 0; font-size: 9pt; }
+  .map { padding-top: 12px; }
+  .map-head { padding-bottom: 10px; margin-bottom: 6px; }
+  .map-head h2 { font-size: 16pt; }
+  .lead { font-size: 10.5pt; }
+  .ln { stroke-dashoffset: 0 !important; }
+  .st { stroke: var(--ink) !important; }
+  .page[data-hl] * { opacity: 1 !important; }
+  .stop { break-inside: avoid; }
+  .station, .hub { padding: 10px 0 8px; }
+  .duty { padding: 4px 0 6px; }
+  .stop h3 { font-size: 13pt; } .hub h3 { font-size: 16pt; } .stop h4 { font-size: 10.5pt; }
+  .role-at { font-size: 11pt; }
+  .tech-inline { display: block !important; font-size: 9pt; }
+  .stop.here h3, .stop.here h4 { text-decoration: none; }
+  .route { padding-bottom: 20px; }
+  .skills, .outside { padding-top: 12px; border-top-width: 2px; break-inside: avoid; }
+  .skills h2, .outside h2 { font-size: 14pt; }
+  .sk li { font-size: 9pt; padding: 1px 8px 0 5px; border-width: 1.5px; }
+}

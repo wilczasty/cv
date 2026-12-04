@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="l-en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrian Rutkowski, DevOps / Software Engineer</title>
+<meta name="description" content="Adrian Rutkowski, DevOps / Software Engineer. CI/CD, Kubernetes, AWS, Python.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Język ustawiamy przed renderem, żeby nie mrugało: ?lang= > zapisany wybór > język przeglądarki.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+    var l = q || s || ((navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+    if (l !== 'pl') l = 'en';
+    document.documentElement.className = 'js l-' + l;
+    document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc"><span class="pl">Przejdź do treści</span><span class="en">Skip to content</span></a>
+
+<div class="poster">
+
+<!-- ============ LEWY BOK: imię pionowo ============ -->
+<header class="name-col">
+  <div class="name-sticky">
+    <span class="fill" aria-hidden="true"></span>
+    <h1 class="name"><span class="n1">Adrian</span> <span class="n2">Rutkowski</span></h1>
+  </div>
+</header>
+
+<!-- ============ TREŚĆ ============ -->
+<main class="main" id="tresc">
+
+  <div class="topbar">
+    <p class="kicker">Curriculum vitae</p>
+    <div class="lang" role="group" aria-label="Language / Język">
+      <button type="button" data-set-lang="pl" aria-label="Polski">PL</button>
+      <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+
+  <section class="hero" aria-label="Adrian Rutkowski">
+    <p class="role">DevOps /<br>Software<br>Engineer</p>
+    <figure class="photo">
+      <img src="../wspolne/adrian.jpg" width="297" height="297" alt="Adrian Rutkowski">
+    </figure>
+    <div class="hero-facts">
+      <p class="now">Adtran, <span class="pl">od 2023</span><span class="en">since 2023</span></p>
+      <dl class="contact">
+        <dt>E-mail</dt><dd class="ph">[PLACEHOLDER: e-mail]</dd>
+        <dt>LinkedIn</dt><dd class="ph">[PLACEHOLDER: LinkedIn]</dd>
+        <dt>GitHub</dt><dd class="ph">[PLACEHOLDER: GitHub]</dd>
+        <dt><span class="pl">Języki</span><span class="en">Languages</span></dt>
+        <dd><span class="pl">polski (ojczysty), angielski (B2)</span><span class="en">Polish (native), English (B2)</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="o-mnie" class="sec" data-spy data-from="2018" data-to="now" data-lanes="intel adtran"
+    data-label-pl="Praca od 2018" data-label-en="Working since 2018">
+    <header class="sec-head">
+      <span class="no" aria-hidden="true">01</span>
+      <h2><span class="pl">O mnie</span><span class="en">About</span></h2>
+    </header>
+    <div class="sec-body">
+      <p class="lead">
+        <span class="pl">Od 2018 roku zajmuję się CI/CD, automatyzacją infrastruktury i wydaniami produktu. W Adtranie utrzymuję pipeline'y, organizację w GitHub Enterprise i klaster Kubernetes on-prem, a w repozytoriach zespołu piszę też kod w Pythonie i TypeScript.</span>
+        <span class="en">I have worked on CI/CD, infrastructure automation and product releases since 2018. At Adtran I maintain the pipelines, the GitHub Enterprise organization and an on-prem Kubernetes cluster, and I also write Python and TypeScript code in the team's repositories.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="praca" class="sec">
+    <header class="sec-head">
+      <span class="no" aria-hidden="true">02</span>
+      <h2><span class="pl">Doświadczenie</span><span class="en">Experience</span></h2>
+    </header>
+
+    <article class="job" data-spy data-from="2023" data-to="now" data-lanes="adtran"
+      data-label-pl="Adtran, 09.2023 – obecnie" data-label-en="Adtran, 09.2023 – now">
+      <div class="job-side">
+        <p class="org">Adtran</p>
+        <p class="when">09.2023 – <span class="pl">obecnie</span><span class="en">now</span></p>
+      </div>
+      <div class="job-main">
+        <h3>Software Engineer</h3>
+        <p>
+          <span class="pl">Zaczynałem jako DevOps, teraz także development w Pythonie i TypeScript w repozytoriach zespołu.</span>
+          <span class="en">Started in a pure DevOps role, now also Python and TypeScript development in the team's repositories.</span>
+        </p>
+        <ul class="duties">
+          <li><span class="pl"><b>CI/CD</b>: projektowanie i utrzymanie pipeline'ów, wspólne standardy i shared library. Mniej duplikacji między zespołami i szybszy onboarding.</span><span class="en"><b>CI/CD</b>: designing and maintaining pipelines, shared standards and a shared library. Less duplication across teams and faster onboarding.</span></li>
+          <li><span class="pl"><b>GitHub Enterprise Cloud</b>: administracja organizacji, rulesety (branch protection, wymagane review i status checks, signed commits, strategie merge), uprawnienia zespołów, porządek w repozytoriach.</span><span class="en"><b>GitHub Enterprise Cloud</b>: organization admin, rulesets (branch protection, required reviews and status checks, signed commits, merge strategies), team permissions, repository hygiene.</span></li>
+          <li><span class="pl"><b>Release produktu</b>: automatyzacja wydań i testów (unit, integration, system, acceptance).</span><span class="en"><b>Product release</b>: release automation and test automation (unit, integration, system, acceptance).</span></li>
+          <li><span class="pl"><b>Kubernetes</b>: odpowiedzialność za klaster on-prem: lifecycle, capacity, upgrade'y, scheduling, namespace'y dla zespołów.</span><span class="en"><b>Kubernetes</b>: ownership of an on-prem cluster: lifecycle, capacity, upgrades, scheduling, namespaces for teams.</span></li>
+          <li><span class="pl"><b>Kontenery</b>: budowa i utrzymanie obrazów dla zespołów, wsparcie orkiestracji.</span><span class="en"><b>Containers</b>: building and maintaining images for teams, orchestration support.</span></li>
+          <li><span class="pl"><b>IaC</b>: CloudFormation, Terraform, Ansible. Deploy end-to-end bez ręcznej pracy i bez configuration drift.</span><span class="en"><b>IaC</b>: CloudFormation, Terraform, Ansible. End-to-end deployments with no manual steps and no configuration drift.</span></li>
+          <li><span class="pl"><b>Bezpieczeństwo</b>: automatyczne skany w pipeline'ach, raporty podatności i compliance, polityki dostępu.</span><span class="en"><b>Security</b>: automated scans in pipelines, vulnerability and compliance reporting, access policies.</span></li>
+          <li><span class="pl"><b>Monitoring</b>: logi i metryki (pody, node'y, klaster, chmura), dashboardy dla zespołów, reguły alertów.</span><span class="en"><b>Monitoring</b>: logs and metrics (pods, nodes, cluster, cloud), per-team dashboards, alerting rules.</span></li>
+          <li><span class="pl"><b>Koszty AWS</b>: budżety, strategia tagowania, alerty kosztowe, optymalizacja (rightsizing, nieużywane zasoby, savings plans), raporty.</span><span class="en"><b>AWS costs</b>: budgets, tagging strategy, cost alerts, optimization (rightsizing, unused resources, savings plans), stakeholder reports.</span></li>
+        </ul>
+        <p class="tech"><span class="pl">Narzędzia</span><span class="en">Tools</span>: Python, TypeScript, Angular, Groovy, Jenkins, Git, GitHub, Docker, Kubernetes, AWS, Terraform, CloudFormation, Ansible, Grafana, Prometheus</p>
+      </div>
+    </article>
+
+    <article class="job" data-spy data-from="2018" data-to="2023" data-lanes="intel"
+      data-label-pl="Intel, 04.2018 – 08.2023" data-label-en="Intel, 04.2018 – 08.2023">
+      <div class="job-side">
+        <p class="org">Intel</p>
+        <p class="when">04.2018 – 08.2023</p>
+      </div>
+      <div class="job-main">
+        <h3>Infrastructure &amp; DevOps Engineer</h3>
+        <ul class="duties">
+          <li><span class="pl">Aplikacje webowe i skrypty w <b>Pythonie i Django</b>.</span><span class="en">Web applications and scripts in <b>Python and Django</b>.</span></li>
+          <li><span class="pl">Automatyzacja i configuration management w <b>SaltStack</b>.</span><span class="en">Automation and configuration management with <b>SaltStack</b>.</span></li>
+          <li><span class="pl">Narzędzia analizy kodu: <b>Coverity, Klocwork, Protex, Snyk, BDBA</b>.</span><span class="en">Code analysis tooling: <b>Coverity, Klocwork, Protex, Snyk, BDBA</b>.</span></li>
+          <li><span class="pl">Pipeline'y CI/CD w <b>QuickBuild</b> i <b>GitHub Actions</b>.</span><span class="en">CI/CD pipelines in <b>QuickBuild</b> and <b>GitHub Actions</b>.</span></li>
+        </ul>
+        <p class="tech"><span class="pl">Narzędzia</span><span class="en">Tools</span>: Python, Django, Git, GitHub Actions, QuickBuild, SaltStack, Snyk, Coverity, Klocwork, Protex, BDBA</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="umiejetnosci" class="sec" data-spy data-from="2018" data-to="now" data-lanes="intel adtran"
+    data-label-pl="Intel i Adtran, 2018 – obecnie" data-label-en="Intel and Adtran, 2018 – now">
+    <header class="sec-head">
+      <span class="no" aria-hidden="true">03</span>
+      <h2><span class="pl">Umiejętności</span><span class="en">Skills</span></h2>
+    </header>
+    <div class="sec-body wide">
+      <p class="note">
+        <span class="pl">Samoocena według tego, co robię bez szukania w dokumentacji.</span>
+        <span class="en">Self-assessed by what I can do without looking things up.</span>
+      </p>
+      <div class="levels">
+        <div class="level lv1">
+          <h3><span class="pl">Biegle</span><span class="en">Fluent</span></h3>
+          <p class="lv-desc"><span class="pl">Pracuję tym na co dzień, projektuję rozwiązania i radzę sobie z nietypowymi problemami.</span><span class="en">Daily use; I design solutions and handle unusual problems.</span></p>
+          <ul>
+            <li>CI/CD</li>
+            <li>Python</li>
+            <li>Django</li>
+          </ul>
+        </div>
+        <div class="level lv2">
+          <h3><span class="pl">Swobodnie</span><span class="en">Proficient</span></h3>
+          <p class="lv-desc"><span class="pl">Używam regularnie i samodzielnie wykonuję typowe zadania.</span><span class="en">Regular use; I handle typical tasks on my own.</span></p>
+          <ul>
+            <li>GitHub Enterprise</li>
+            <li>Groovy (Jenkins)</li>
+            <li>Security scanning</li>
+            <li>Docker</li>
+            <li>Kubernetes</li>
+            <li>Terraform / CloudFormation</li>
+            <li>Ansible / SaltStack</li>
+            <li>AWS</li>
+            <li>Grafana / Prometheus / ELK</li>
+            <li>SQL (MySQL)</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+        </div>
+        <div class="level lv3">
+          <h3><span class="pl">Podstawy</span><span class="en">Basic</span></h3>
+          <p class="lv-desc"><span class="pl">Rozumiem kod i wprowadzam proste zmiany.</span><span class="en">I can read the code and make simple changes.</span></p>
+          <ul>
+            <li>Bash</li>
+            <li>TypeScript / Angular</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tools">
+        <span class="pl">Inne narzędzia używane w pracy</span><span class="en">Other tools used at work</span>:
+        Git, Artifactory, Vagrant, Elasticsearch, Kibana, PyCharm, Jira
+      </p>
+    </div>
+  </section>
+
+  <section id="edukacja" class="sec">
+    <header class="sec-head">
+      <span class="no" aria-hidden="true">04</span>
+      <h2><span class="pl">Wykształcenie</span><span class="en">Education</span></h2>
+    </header>
+    <div class="edu" data-spy data-from="2019" data-to="2021" data-lanes="wsb"
+      data-label-pl="WSB Gdańsk, 2019 – 2021" data-label-en="WSB University, 2019 – 2021">
+      <p class="when">2019 – 2021</p>
+      <div>
+        <h3><span class="pl">WSB Gdańsk</span><span class="en">WSB University, Gdańsk</span></h3>
+        <p><span class="pl">Zarządzanie, specjalność: zarządzanie projektami i usługami IT. Magister.</span><span class="en">Management, specialization in IT project and service management. MSc.</span></p>
+      </div>
+    </div>
+    <div class="edu" data-spy data-from="2014" data-to="2019" data-lanes="pg"
+      data-label-pl="Politechnika Gdańska, 2014 – 2019" data-label-en="Gdańsk Tech, 2014 – 2019">
+      <p class="when">2014 – 2019</p>
+      <div>
+        <h3><span class="pl">Politechnika Gdańska, WETI</span><span class="en">Gdańsk University of Technology, ETI</span></h3>
+        <p><span class="pl">Informatyka. Inżynier.</span><span class="en">Computer Science. BEng.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="poza-praca" class="sec" data-spy data-from="" data-to="" data-lanes=""
+    data-label-pl="Poza pracą" data-label-en="Outside work">
+    <header class="sec-head">
+      <span class="no" aria-hidden="true">05</span>
+      <h2><span class="pl">Poza pracą</span><span class="en">Outside work</span></h2>
+    </header>
+    <div class="sec-body">
+      <p class="lead">
+        <span class="pl">Trening siłowy, taniec towarzyski, planszówki i gry wideo.</span>
+        <span class="en">Weight lifting, ballroom dancing, board games and video games.</span>
+      </p>
+      <p class="note">
+        <span class="pl">W pracy zespołowej cenię jasną komunikację, odpowiedzialność za swoją część i elastyczność, gdy plany się zmieniają.</span>
+        <span class="en">In teamwork I value clear communication, owning my part of the work and flexibility when plans change.</span>
+      </p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>© <span id="year">2026</span> Adrian Rutkowski</p>
+  </footer>
+</main>
+
+<!-- ============ PRAWY BOK: oś lat ============ -->
+<aside class="rail" aria-hidden="true">
+  <div class="rail-sticky">
+    <p class="rail-h"><span class="pl">Oś czasu</span><span class="en">Timeline</span></p>
+    <div class="axis" id="axis">
+      <!-- linie i podpisy generuje js/main.js z danych poniżej -->
+      <ol class="lanes">
+        <li class="lane" data-lane="pg" data-from="2014" data-to="2019"><span class="lane-l">PG</span></li>
+        <li class="lane" data-lane="wsb" data-from="2019" data-to="2021"><span class="lane-l">WSB</span></li>
+        <li class="lane" data-lane="intel" data-from="2018.25" data-to="2023.67"><span class="lane-l">Intel</span></li>
+        <li class="lane" data-lane="adtran" data-from="2023.67" data-to="now"><span class="lane-l">Adtran</span></li>
+      </ol>
+    </div>
+    <div class="now-read">
+      <p class="big-year" id="big-year">2018</p>
+      <p class="big-label" id="big-label"></p>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
