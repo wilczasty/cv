@@ -9,7 +9,7 @@
   // ?v=metro|rysunek|plakat|papier przekierowuje do wariantu (reszta parametrów, np. lang, idzie dalej)
   (function () {
     var p = new URLSearchParams(location.search), v = p.get('v');
-    if (['metro', 'rysunek', 'plakat', 'papier'].indexOf(v) !== -1) {
+    if (['metro', 'rysunek', 'plakat', 'papier', 'stocznia', 'mapa'].indexOf(v) !== -1) {
       p.delete('v'); var q = p.toString();
       location.replace(v + '/' + (q ? '?' + q : ''));
     }
@@ -19,6 +19,8 @@
 </head>
 <body>
 <h1>Podglądy CV</h1>
+<a href="stocznia/">Stocznia</a>
+<a href="mapa/">Mapa morska</a>
 <a href="metro/">Metro</a>
 <a href="rysunek/">Rysunek techniczny</a>
 <a href="plakat/">Plakat</a>
