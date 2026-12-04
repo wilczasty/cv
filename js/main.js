@@ -1,8 +1,10 @@
 (function () {
   var root = document.documentElement;
+  var lang = 'en';
 
   /* ----- Język ----- */
   function setLang(l) {
+    lang = l;
     root.classList.remove('l-pl', 'l-en');
     root.classList.add('l-' + l);
     root.lang = l;
@@ -11,62 +13,61 @@
       b.setAttribute('aria-pressed', b.dataset.setLang === l ? 'true' : 'false');
     });
     document.title = 'Adrian Rutkowski, DevOps / Software Engineer' + (l === 'pl' ? ' | CV' : ' | Resume');
+    if (current) highlight(current);
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.setLang); });
   });
-  setLang(root.classList.contains('l-pl') ? 'pl' : 'en');
 
-  /* ----- Poziom = lata doświadczenia (od 04.2018), XP = postęp do następnego ----- */
-  var start = new Date(2018, 3, 1), now = new Date();
-  var years = (now - start) / (365.25 * 24 * 3600 * 1000);
-  var lv = Math.floor(years);
-  document.getElementById('lv').textContent = lv;
-  document.getElementById('yrs').textContent = lv;
-  document.getElementById('yrs-en').textContent = lv;
-  document.getElementById('xp').style.setProperty('--p', Math.round((years - lv) * 100));
-  document.getElementById('year').textContent = now.getFullYear();
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ----- Gwiazdki w tle ----- */
-  var seed = 7;
-  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  ['a', 'b'].forEach(function (k) {
-    var s = [], el = document.createElement('div');
-    for (var i = 0; i < 28; i++) {
-      s.push(Math.round(rnd() * 100) + 'vw ' + Math.round(rnd() * 100) + 'vh 0 ' + (rnd() < .3 ? '#f4c542' : '#94b0c2'));
+  /* ----- Indeks narzędzi: wyróżnianie narzędzi z czytanego fragmentu ----- */
+  var rail = document.querySelector('.rail');
+  var ctx = document.getElementById('rail-ctx');
+  var ctxDefault = ctx.innerHTML;
+  var items = rail.querySelectorAll('li[data-t]');
+  var wide = window.matchMedia('(min-width: 1200px)');
+  var current = null;
+
+  function setRail(tech, label) {
+    if (!tech || !wide.matches) {
+      rail.classList.remove('focus');
+      items.forEach(function (li) { li.classList.remove('hit'); });
+      ctx.innerHTML = ctxDefault;
+      return;
     }
-    el.className = 'stars ' + k;
-    el.style.boxShadow = s.join(',');
-    document.body.prepend(el);
-  });
+    var set = tech.split(' ');
+    rail.classList.add('focus');
+    items.forEach(function (li) { li.classList.toggle('hit', set.indexOf(li.dataset.t) !== -1); });
+    ctx.innerHTML = (lang === 'pl' ? 'Wyróżnione: ' : 'Highlighted: ') + '<b></b>';
+    ctx.querySelector('b').textContent = label;
+  }
+  function highlight(el) {
+    setRail(el.dataset.tech, el.dataset['label' + (lang === 'pl' ? 'Pl' : 'En')] || '');
+  }
 
-  /* ----- Kolejność wypełniania pasków ----- */
-  document.querySelectorAll('.skills').forEach(function (ul) {
-    ul.querySelectorAll('.skill').forEach(function (li, i) { li.style.setProperty('--i', i); });
-  });
-
-  /* ----- Wjazd paneli przy przewijaniu ----- */
-  var panels = document.querySelectorAll('.panel');
+  /* ----- Spis treści i indeks śledzą przewijanie ----- */
+  var links = {};
+  document.querySelectorAll('[data-nav]').forEach(function (a) { links[a.dataset.nav] = a; });
+  function activate(el) {
+    current = el;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === el.dataset.ch); });
+    highlight(el);
+  }
+  var spies = document.querySelectorAll('[data-spy]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    panels.forEach(function (p) { io.observe(p); });
-  } else {
-    panels.forEach(function (p) { p.classList.add('in'); });
+      entries.forEach(function (e) { if (e.isIntersecting) activate(e.target); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    spies.forEach(function (s) { io.observe(s); });
   }
-  requestAnimationFrame(function () { document.querySelector('.hero').classList.add('ready'); });
+  wide.addEventListener('change', function () { if (current) highlight(current); });
 
-  /* ----- Klik w postać = skok ----- */
-  var box = document.querySelector('.avatar-box');
-  box.addEventListener('click', function () {
-    box.classList.remove('jump'); void box.offsetWidth; box.classList.add('jump');
+  /* ----- Najechanie na umiejętność pokazuje powiązane narzędzia ----- */
+  document.querySelectorAll('.sk li[data-tech]').forEach(function (li) {
+    li.addEventListener('mouseenter', function () { setRail(li.dataset.tech, li.textContent); });
+    li.addEventListener('mouseleave', function () { if (current) highlight(current); });
   });
 
-  /* ----- Druk: rozwiń wszystkie questy ----- */
-  window.addEventListener('beforeprint', function () {
-    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
-  });
+  setLang(root.classList.contains('l-pl') ? 'pl' : 'en');
 })();
