@@ -29,7 +29,6 @@ body {
   margin: 0; min-height: 100vh; color: var(--txt); font: 400 19px/1.45 var(--body);
   background:
     linear-gradient(transparent 0 calc(100% - 1px), rgba(255,255,255,.025) 0) 0 0 / 100% 8px,
-    radial-gradient(ellipse at 50% -10%, #29366f 0, transparent 60%),
     var(--bg);
   -webkit-font-smoothing: none; overflow-x: hidden;
 }
@@ -80,9 +79,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 @keyframes shadow { 50% { transform: scaleX(.85); } }
 .avatar-box.jump .avatar { animation: jump .5s steps(5); }
 @keyframes jump { 40% { transform: translateY(-28px); } }
-.plus { position: absolute; top: 0; left: 50%; font: 400 11px var(--head); color: var(--gold); text-shadow: 2px 2px 0 #000; pointer-events: none; animation: rise 1s steps(8) forwards; }
-@keyframes rise { to { transform: translate(-50%, -48px); opacity: 0; } }
-.plus { transform: translateX(-50%); }
 
 .tag { font: 400 10px var(--head); color: var(--muted); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 1px; }
 h1 { font-size: clamp(20px, 4vw, 32px); text-shadow: 3px 3px 0 #000; margin-bottom: 12px; }
@@ -93,23 +89,17 @@ h1 { font-size: clamp(20px, 4vw, 32px); text-shadow: 3px 3px 0 #000; margin-bott
 .lv-badge { font: 400 11px var(--head); color: #000; background: var(--gold); padding: 6px 8px; box-shadow: 0 -3px 0 var(--gold-dk), 0 3px 0 var(--gold-dk), -3px 0 0 var(--gold-dk), 3px 0 0 var(--gold-dk); }
 .lv-badge b { font-weight: 400; }
 
-.hud { margin: 0 0 16px; display: grid; gap: 8px; max-width: 460px; }
-.hud > div { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; }
-.hud dt { font: 400 11px var(--head); color: var(--muted); }
-.hud dd { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
-.num { min-width: 86px; font-size: 16px; color: var(--muted); white-space: nowrap; }
+.xp-row { display: grid; grid-template-columns: auto minmax(120px, 220px) auto; gap: 12px; align-items: center; margin: 0 0 16px; max-width: 560px; }
+.xp-lbl { font: 400 11px var(--head); color: var(--muted); }
+.num { font-size: 16px; color: var(--muted); white-space: nowrap; }
 .num b { font-weight: 400; }
 .meter { display: block; height: 12px; background: #0f1020; position: relative; box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
 .meter::before { content: ""; position: absolute; inset: 2px auto 2px 2px; width: calc((100% - 4px) * var(--p) / 100); background: var(--c, var(--hp));
   box-shadow: inset 0 3px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.25); }
-.meter.mp { --c: var(--mp); } .meter.xp { --c: var(--xp); }
 html.js .meter::before { width: 0; transition: width 1.2s steps(12) .3s; }
 html.js .ready .meter::before { width: calc((100% - 4px) * var(--p) / 100); }
 
 .bio { margin: 0 0 12px; max-width: 62ch; }
-.press { margin: 0; font: 400 10px/1.6 var(--head); color: var(--gold); }
-.caret { margin-left: 6px; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
 /* ===== Statystyki ===== */
 .trees { display: grid; gap: 28px; }
@@ -159,24 +149,15 @@ html.l-en .rk[data-r="5"]::after { content: "Master"; }     html.l-pl .rk[data-r
 .objectives b { color: var(--txt); }
 
 /* ===== Ekwipunek ===== */
-.inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 12px; }
-.it {
-  --c: var(--frame); position: relative; aspect-ratio: 1; display: grid; place-items: center; font: 400 11px var(--head);
-  background: #0f1020; color: var(--c); cursor: default; text-shadow: 2px 2px 0 #000;
-  box-shadow: inset 0 0 0 3px var(--c), inset 0 0 0 5px #000, 0 0 0 2px #000;
+.inv-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 26px 32px; }
+.inv { display: grid; gap: 10px; }
+.inv li { display: flex; align-items: center; gap: 12px; font-size: 19px; }
+.tile {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: #e9edf2;
+  box-shadow: inset 0 0 0 2px #fff, inset -3px -3px 0 #b5c3cf, 0 0 0 2px #000;
 }
-.it.c-ci, .inv-legend .c-ci { --c: var(--c-ci); } .it.c-dev, .inv-legend .c-dev { --c: var(--c-dev); }
-.it.c-inf, .inv-legend .c-inf { --c: var(--c-inf); } .it.c-mon, .inv-legend .c-mon { --c: var(--c-mon); }
-.it.c-sec, .inv-legend .c-sec { --c: var(--c-sec); }
-.it::after {
-  content: attr(data-n); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
-  font: 400 15px/1 var(--body); color: var(--txt); background: #000; padding: 6px 8px; white-space: nowrap;
-  box-shadow: 0 0 0 2px var(--c); opacity: 0; pointer-events: none; z-index: 3;
-}
-.it:hover, .it:focus { transform: translateY(-4px); background: #161830; }
-.it:hover::after, .it:focus::after { opacity: 1; }
-.inv-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 16px; color: var(--muted); }
-.inv-legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--c); margin-right: 8px; box-shadow: 0 0 0 2px #000; }
+.tile img { width: 28px; height: 28px; image-rendering: auto; }
+.mono { font: 400 11px var(--head); color: #333c57; }
 
 /* ===== Akademia / cechy ===== */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
@@ -210,8 +191,10 @@ html.js .panel.in { opacity: 1; transform: none; }
   main { padding-top: 64px; }
   .panel { padding: 20px 16px; }
   .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
-  .lv, .press { justify-content: center; }
-  .hud { margin-inline: auto; width: 100%; text-align: left; }
+  .lv { justify-content: center; }
+  .hero-txt { min-width: 0; width: 100%; }
+  .xp-row { grid-template-columns: auto 1fr; margin-inline: auto; }
+  .xp-row .num { grid-column: 1 / -1; white-space: normal; text-align: center; }
   .duo { grid-template-columns: 1fr; }
   .skill { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .skill .bar { grid-column: 1; grid-row: 2; }
@@ -235,7 +218,7 @@ html.js .panel.in { opacity: 1; transform: none; }
 
 /* ===== Druk ===== */
 @media print {
-  .lang, .stars, .skip, .press { display: none !important; }
+  .lang, .stars, .skip { display: none !important; }
   html.js .panel { opacity: 1; transform: none; }
   html.js .bar::before { width: calc(var(--v) * 10%); }
   html.js .meter::before { width: calc((100% - 4px) * var(--p) / 100); }

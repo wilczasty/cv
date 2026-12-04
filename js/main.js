@@ -10,9 +10,7 @@
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.setLang === l ? 'true' : 'false');
     });
-    document.title = l === 'pl'
-      ? 'Adrian Rutkowski · DevOps / Software Engineer — CV'
-      : 'Adrian Rutkowski · DevOps / Software Engineer — Resume';
+    document.title = 'Adrian Rutkowski, DevOps / Software Engineer' + (l === 'pl' ? ' | CV' : ' | Resume');
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.setLang); });
@@ -24,7 +22,8 @@
   var years = (now - start) / (365.25 * 24 * 3600 * 1000);
   var lv = Math.floor(years);
   document.getElementById('lv').textContent = lv;
-  document.getElementById('lv-next').textContent = lv + 1;
+  document.getElementById('yrs').textContent = lv;
+  document.getElementById('yrs-en').textContent = lv;
   document.getElementById('xp').style.setProperty('--p', Math.round((years - lv) * 100));
   document.getElementById('year').textContent = now.getFullYear();
 
@@ -60,14 +59,10 @@
   }
   requestAnimationFrame(function () { document.querySelector('.hero').classList.add('ready'); });
 
-  /* ----- Easter egg: klik w postać = skok i +1 XP ----- */
+  /* ----- Klik w postać = skok ----- */
   var box = document.querySelector('.avatar-box');
   box.addEventListener('click', function () {
     box.classList.remove('jump'); void box.offsetWidth; box.classList.add('jump');
-    var p = document.createElement('span');
-    p.className = 'plus'; p.textContent = '+1 XP';
-    box.appendChild(p);
-    setTimeout(function () { p.remove(); }, 1000);
   });
 
   /* ----- Druk: rozwiń wszystkie questy ----- */
