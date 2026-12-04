@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="l-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrian Rutkowski · DevOps / Software Engineer</title>
+<meta name="description" content="Adrian Rutkowski — DevOps / Software Engineer. CV as an RPG character sheet.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Język ustawiamy przed renderem, żeby nie mrugało: ?lang= > zapisany wybór > język przeglądarki.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+    var l = q || s || ((navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+    if (l !== 'pl') l = 'en';
+    document.documentElement.className = 'js l-' + l;
+    document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#stats"><span class="pl">Przejdź do treści</span><span class="en">Skip to content</span></a>
+
+<div class="lang" role="group" aria-label="Language / Język">
+  <button type="button" data-set-lang="pl" aria-label="Polski">PL</button>
+  <button type="button" data-set-lang="en" aria-label="English">EN</button>
+</div>
+
+<main>
+
+<!-- ===================== KARTA POSTACI ===================== -->
+<header class="panel hero">
+  <div class="avatar-box">
+    <img class="avatar" src="img/avatar.svg" width="128" height="160" alt="">
+    <div class="shadow"></div>
+  </div>
+  <div class="hero-txt">
+    <p class="tag"><span class="pl">Karta postaci</span><span class="en">Character sheet</span></p>
+    <h1>Adrian Rutkowski</h1>
+    <p class="cls">
+      <span class="pl">Klasa:</span><span class="en">Class:</span>
+      <strong>DevOps / Software Engineer</strong>
+    </p>
+    <p class="lv">
+      <span class="lv-badge">Lv. <b id="lv">8</b></span>
+      <span class="pl">Gildia: <strong>Adtran</strong></span><span class="en">Guild: <strong>Adtran</strong></span>
+    </p>
+    <dl class="hud">
+      <div><dt>HP</dt><dd><span class="meter hp" style="--p:100"></span><span class="num">100/100</span></dd></div>
+      <div><dt>MP</dt><dd><span class="meter mp" style="--p:70"></span><span class="num"><span class="pl">kawa 70%</span><span class="en">coffee 70%</span></span></dd></div>
+      <div><dt>XP</dt><dd><span class="meter xp" id="xp" style="--p:60"></span><span class="num"><span class="pl">do Lv.</span><span class="en">to Lv.</span> <b id="lv-next">9</b></span></dd></div>
+    </dl>
+    <p class="bio">
+      <span class="pl">Inżynier DevOps, który coraz częściej pisze kod. Od 2018 buduję pipeline'y CI/CD, automatyzuję infrastrukturę i dbam o to, żeby release był nudny — w najlepszym sensie. Dziś także development w Pythonie i TypeScript.</span>
+      <span class="en">A DevOps engineer who writes more and more code. Since 2018 I have been building CI/CD pipelines, automating infrastructure and making releases boring — in the best sense. These days also Python and TypeScript development.</span>
+    </p>
+    <p class="press"><span class="pl">Naciśnij START, aby kontynuować</span><span class="en">Press START to continue</span><span class="caret">▮</span></p>
+  </div>
+</header>
+
+<!-- ===================== STATYSTYKI ===================== -->
+<section class="panel" id="stats">
+  <h2><img class="ico" src="img/ico-sword.svg" width="16" height="16" alt=""><span class="pl">Statystyki</span><span class="en">Stats</span></h2>
+  <p class="note">
+    <span class="pl">Samoocena 1–10 według konkretnych kryteriów (co umiem bez szukania). ★ = specjalizacja.</span>
+    <span class="en">Self-assessed 1–10 against concrete criteria (what I can do without looking things up). ★ = specialization.</span>
+  </p>
+
+  <div class="trees">
+    <div class="tree">
+      <h3><span class="pl">Delivery i bezpieczeństwo</span><span class="en">Delivery &amp; security</span></h3>
+      <ul class="skills">
+        <li class="skill star" style="--v:8"><span class="nm">CI/CD</span><span class="bar"></span><span class="val">8</span><span class="rk" data-r="4"></span></li>
+        <li class="skill" style="--v:6"><span class="nm">GitHub Enterprise</span><span class="bar"></span><span class="val">6</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:6"><span class="nm">Security scanning</span><span class="bar"></span><span class="val">6</span><span class="rk" data-r="3"></span></li>
+      </ul>
+    </div>
+    <div class="tree">
+      <h3><span class="pl">Kodowanie</span><span class="en">Coding</span></h3>
+      <ul class="skills">
+        <li class="skill star" style="--v:7"><span class="nm">Python</span><span class="bar"></span><span class="val">7</span><span class="rk" data-r="4"></span></li>
+        <li class="skill star" style="--v:7"><span class="nm">Django</span><span class="bar"></span><span class="val">7</span><span class="rk" data-r="4"></span></li>
+        <li class="skill" style="--v:6"><span class="nm">Groovy (Jenkins)</span><span class="bar"></span><span class="val">6</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">SQL (MySQL)</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">HTML / CSS / JS</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:4"><span class="nm">Bash</span><span class="bar"></span><span class="val">4</span><span class="rk" data-r="2"></span></li>
+        <li class="skill" style="--v:2"><span class="nm">TypeScript / Angular</span><span class="bar"></span><span class="val">2</span><span class="rk" data-r="1"></span></li>
+      </ul>
+    </div>
+    <div class="tree">
+      <h3><span class="pl">Infrastruktura i chmura</span><span class="en">Infrastructure &amp; cloud</span></h3>
+      <ul class="skills">
+        <li class="skill" style="--v:5"><span class="nm">Docker</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">Kubernetes</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">Terraform / CloudFormation</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">Ansible / SaltStack</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">AWS</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+        <li class="skill" style="--v:5"><span class="nm">Grafana / Prometheus / ELK</span><span class="bar"></span><span class="val">5</span><span class="rk" data-r="3"></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <ul class="legend">
+    <li><b>1–2</b> <span class="pl">Nowicjusz</span><span class="en">Novice</span></li>
+    <li><b>3–4</b> <span class="pl">Czeladnik</span><span class="en">Apprentice</span></li>
+    <li><b>5–6</b> <span class="pl">Adept</span><span class="en">Adept</span></li>
+    <li><b>7–8</b> <span class="pl">Ekspert</span><span class="en">Expert</span></li>
+    <li><b>9–10</b> <span class="pl">Mistrz</span><span class="en">Master</span></li>
+  </ul>
+</section>
+
+<!-- ===================== QUESTY ===================== -->
+<section class="panel" id="quests">
+  <h2><img class="ico" src="img/ico-scroll.svg" width="16" height="16" alt=""><span class="pl">Dziennik questów</span><span class="en">Quest log</span></h2>
+
+  <details class="quest active" open>
+    <summary>
+      <span class="q-state"><span class="pl">Aktywny</span><span class="en">Active</span></span>
+      <span class="q-title">Software Engineer <em>@ Adtran</em></span>
+      <span class="q-date">09.2023 – <span class="pl">teraz</span><span class="en">now</span></span>
+    </summary>
+    <p class="q-desc">
+      <span class="pl">Zaczynałem jako czysty DevOps; dziś także development w Pythonie i TypeScript w repozytoriach zespołu.</span>
+      <span class="en">Started as a pure DevOps engineer; today also Python and TypeScript development in the team's repositories.</span>
+    </p>
+    <ul class="objectives">
+      <li><span class="pl"><b>CI/CD</b> — projektowanie i utrzymanie pipeline'ów, wspólne standardy i shared library: spójność, mniej duplikacji, szybszy onboarding.</span><span class="en"><b>CI/CD</b> — designing and maintaining pipelines, shared standards and a shared library: consistency, less duplication, faster onboarding.</span></li>
+      <li><span class="pl"><b>GitHub Enterprise Cloud</b> — administracja organizacji, rulesety (branch protection, wymagane review i status checks, signed commits, strategie merge), uprawnienia zespołów, higiena repozytoriów.</span><span class="en"><b>GitHub Enterprise Cloud</b> — organization admin, rulesets (branch protection, required reviews and status checks, signed commits, merge strategies), team permissions, repository hygiene.</span></li>
+      <li><span class="pl"><b>Release produktu</b> — automatyzacja wydań i testów (unit, integration, system, acceptance).</span><span class="en"><b>Product release</b> — release automation and test automation (unit, integration, system, acceptance).</span></li>
+      <li><span class="pl"><b>Kubernetes</b> — pełna odpowiedzialność za klaster on-prem: lifecycle, capacity, upgrade'y, scheduling, namespace'y dla zespołów.</span><span class="en"><b>Kubernetes</b> — full ownership of an on-prem cluster: lifecycle, capacity, upgrades, scheduling, namespaces for teams.</span></li>
+      <li><span class="pl"><b>Kontenery</b> — budowa i utrzymanie obrazów dla zespołów, wsparcie orkiestracji.</span><span class="en"><b>Containers</b> — building and maintaining images for teams, orchestration support.</span></li>
+      <li><span class="pl"><b>IaC</b> — CloudFormation, Terraform, Ansible: deploy end-to-end bez ręcznej pracy i bez configuration drift.</span><span class="en"><b>IaC</b> — CloudFormation, Terraform, Ansible: end-to-end deployments with no manual work and no configuration drift.</span></li>
+      <li><span class="pl"><b>Bezpieczeństwo</b> — automatyczne skany w pipeline'ach, raporty podatności i compliance, polityki dostępu.</span><span class="en"><b>Security</b> — automated scans in pipelines, vulnerability and compliance reporting, access policies.</span></li>
+      <li><span class="pl"><b>Monitoring</b> — logi i metryki (pody, node'y, klaster, chmura), dashboardy per zespół, reguły alertów.</span><span class="en"><b>Monitoring</b> — logs and metrics (pods, nodes, cluster, cloud), per-team dashboards, alerting rules.</span></li>
+      <li><span class="pl"><b>AWS FinOps</b> — budżety, strategia tagowania, alerty kosztowe, optymalizacja (rightsizing, nieużywane zasoby, savings plans), raporty.</span><span class="en"><b>AWS FinOps</b> — budgets, tagging strategy, cost alerts, optimization (rightsizing, unused resources, savings plans), stakeholder reports.</span></li>
+    </ul>
+  </details>
+
+  <details class="quest done">
+    <summary>
+      <span class="q-state"><span class="pl">Ukończony</span><span class="en">Completed</span></span>
+      <span class="q-title">Infrastructure &amp; DevOps Engineer <em>@ Intel</em></span>
+      <span class="q-date">04.2018 – 08.2023</span>
+    </summary>
+    <ul class="objectives">
+      <li><span class="pl">Aplikacje webowe i skrypty w <b>Pythonie + Django</b>.</span><span class="en">Web applications and scripts in <b>Python + Django</b>.</span></li>
+      <li><span class="pl">Automatyzacja i configuration management w <b>SaltStack</b>.</span><span class="en">Automation and configuration management with <b>SaltStack</b>.</span></li>
+      <li><span class="pl">Narzędzia analizy kodu: <b>Coverity, Klocwork, Protex, Snyk, BDBA</b>.</span><span class="en">Code analysis tooling: <b>Coverity, Klocwork, Protex, Snyk, BDBA</b>.</span></li>
+      <li><span class="pl">Pipeline'y CI/CD w <b>QuickBuild</b> i <b>GitHub Actions</b>.</span><span class="en">CI/CD pipelines in <b>QuickBuild</b> and <b>GitHub Actions</b>.</span></li>
+    </ul>
+  </details>
+</section>
+
+<!-- ===================== EKWIPUNEK ===================== -->
+<section class="panel" id="inventory">
+  <h2><img class="ico" src="img/ico-bag.svg" width="16" height="16" alt=""><span class="pl">Ekwipunek</span><span class="en">Inventory</span></h2>
+  <p class="note"><span class="pl">Narzędzia, z którymi pracowałem. Kolor ramki = kategoria.</span><span class="en">Tools I have worked with. Frame colour = category.</span></p>
+  <ul class="inv">
+    <li class="it c-ci" data-n="Jenkins">Jk</li>
+    <li class="it c-ci" data-n="GitHub Actions">GA</li>
+    <li class="it c-ci" data-n="QuickBuild">QB</li>
+    <li class="it c-ci" data-n="Artifactory">Af</li>
+    <li class="it c-dev" data-n="Git / GitHub">Git</li>
+    <li class="it c-dev" data-n="PyCharm">PC</li>
+    <li class="it c-dev" data-n="JIRA">Ji</li>
+    <li class="it c-inf" data-n="Docker">Dk</li>
+    <li class="it c-inf" data-n="Kubernetes">K8s</li>
+    <li class="it c-inf" data-n="Terraform">Tf</li>
+    <li class="it c-inf" data-n="CloudFormation">CF</li>
+    <li class="it c-inf" data-n="Ansible">An</li>
+    <li class="it c-inf" data-n="SaltStack">Sa</li>
+    <li class="it c-inf" data-n="Vagrant">Vg</li>
+    <li class="it c-inf" data-n="AWS">AWS</li>
+    <li class="it c-mon" data-n="Grafana">Gf</li>
+    <li class="it c-mon" data-n="Prometheus">Pr</li>
+    <li class="it c-mon" data-n="Elasticsearch">Es</li>
+    <li class="it c-mon" data-n="Kibana">Kb</li>
+    <li class="it c-sec" data-n="Snyk">Sn</li>
+    <li class="it c-sec" data-n="Coverity">Cv</li>
+    <li class="it c-sec" data-n="Klocwork">Kw</li>
+    <li class="it c-sec" data-n="BDBA">BD</li>
+    <li class="it c-sec" data-n="Protex">Px</li>
+  </ul>
+  <ul class="inv-legend">
+    <li class="c-ci">CI/CD</li>
+    <li class="c-dev"><span class="pl">Dev i współpraca</span><span class="en">Dev &amp; collaboration</span></li>
+    <li class="c-inf"><span class="pl">Infrastruktura</span><span class="en">Infrastructure</span></li>
+    <li class="c-mon">Monitoring</li>
+    <li class="c-sec">Security</li>
+  </ul>
+</section>
+
+<div class="duo">
+<!-- ===================== AKADEMIA ===================== -->
+<section class="panel" id="academy">
+  <h2><img class="ico" src="img/ico-cap.svg" width="16" height="16" alt=""><span class="pl">Akademia</span><span class="en">Academy</span></h2>
+  <ul class="edu">
+    <li>
+      <span class="q-date">2019 – 2021</span>
+      <b><span class="pl">WSB Gdańsk</span><span class="en">WSB University, Gdańsk</span></b>
+      <span class="pl">Zarządzanie, spec. zarządzanie projektami i usługami IT — magister</span>
+      <span class="en">Management, specialization: IT project &amp; service management — MSc</span>
+    </li>
+    <li>
+      <span class="q-date">2014 – 2019</span>
+      <b><span class="pl">Politechnika Gdańska, WETI</span><span class="en">Gdańsk University of Technology, ETI</span></b>
+      <span class="pl">Informatyka — inżynier</span>
+      <span class="en">Computer Science — BEng</span>
+    </li>
+  </ul>
+  <h3><span class="pl">Języki</span><span class="en">Languages</span></h3>
+  <ul class="langs">
+    <li><span class="pl">Polski</span><span class="en">Polish</span> <i><span class="pl">ojczysty</span><span class="en">native</span></i></li>
+    <li><span class="pl">Angielski</span><span class="en">English</span> <i>B2</i></li>
+  </ul>
+</section>
+
+<!-- ===================== CECHY I HOBBY ===================== -->
+<section class="panel" id="perks">
+  <h2><img class="ico" src="img/ico-star.svg" width="16" height="16" alt=""><span class="pl">Cechy postaci</span><span class="en">Perks</span></h2>
+  <ul class="perks">
+    <li><span class="pl">Elastyczność</span><span class="en">Flexibility</span></li>
+    <li><span class="pl">Komunikacja</span><span class="en">Communication</span></li>
+    <li><span class="pl">Odpowiedzialność</span><span class="en">Responsibility</span></li>
+    <li><span class="pl">Uczciwość</span><span class="en">Integrity</span></li>
+    <li><span class="pl">Pozytywne nastawienie</span><span class="en">Positive attitude</span></li>
+    <li><span class="pl">Praca zespołowa</span><span class="en">Teamwork</span></li>
+  </ul>
+  <h3><span class="pl">Questy poboczne</span><span class="en">Side quests</span></h3>
+  <ul class="side">
+    <li><img class="si" src="img/ico-lift.svg" width="16" height="16" alt=""><span class="pl">Trening siłowy</span><span class="en">Weight lifting</span></li>
+    <li><img class="si" src="img/ico-dice.svg" width="16" height="16" alt=""><span class="pl">Planszówki i gry wideo</span><span class="en">Board &amp; video games</span></li>
+    <li><img class="si" src="img/ico-note.svg" width="16" height="16" alt=""><span class="pl">Taniec towarzyski</span><span class="en">Ballroom dancing</span></li>
+  </ul>
+</section>
+</div>
+
+<!-- ===================== KONTAKT ===================== -->
+<section class="panel" id="contact">
+  <h2><img class="ico" src="img/ico-mail.svg" width="16" height="16" alt=""><span class="pl">Dołącz do drużyny</span><span class="en">Join the party</span></h2>
+  <p class="note"><span class="pl">Placeholdery — prawdziwe dane kontaktowe zostaną dodane później.</span><span class="en">Placeholders — real contact details will be added later.</span></p>
+  <ul class="contact">
+    <li><b>E-mail</b> <span class="ph">[PLACEHOLDER: e-mail]</span></li>
+    <li><b>LinkedIn</b> <span class="ph">[PLACEHOLDER: LinkedIn]</span></li>
+    <li><b>GitHub</b> <span class="ph">[PLACEHOLDER: GitHub]</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> Adrian Rutkowski · <span class="pl">Zapisano grę</span><span class="en">Game saved</span> <img class="save" src="img/ico-disk.svg" width="16" height="16" alt=""></p>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
