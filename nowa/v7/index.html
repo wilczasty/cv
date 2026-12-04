@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="l-en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrian Rutkowski, DevOps / Software Engineer</title>
+<meta name="description" content="Adrian Rutkowski, DevOps / Software Engineer, Tricity (Gdańsk). CI/CD, Python, Kubernetes, AWS.">
+<link rel="preload" href="fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Język przed renderem: ?lang= > zapisany wybór > język przeglądarki.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+    var l = q || s || ((navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+    if (l !== 'pl') l = 'en';
+    document.documentElement.className = 'js l-' + l;
+    document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc"><span class="pl">Przejdź do treści</span><span class="en">Skip to content</span></a>
+
+<div class="lang" role="group" aria-label="Język / Language">
+  <button type="button" data-set-lang="pl" lang="pl" aria-label="Polski">PL</button>
+  <button type="button" data-set-lang="en" lang="en" aria-label="English">EN</button>
+</div>
+
+<!-- ========== LEWY BOK: zakładka z linią czasu ========== -->
+<aside class="scale" aria-labelledby="scale-h">
+  <div class="card">
+    <h2 id="scale-h" class="card-h"><span class="pl">Linia czasu</span><span class="en">Timeline</span></h2>
+    <p class="card-sub"><span class="pl">Praca i nauka, rok po roku</span><span class="en">Work and study, year by year</span></p>
+    <div class="ruler" style="--from:2014;--to:2027">
+      <ol class="years" aria-hidden="true">
+        <li style="--y:2026">2026</li><li style="--y:2025"></li><li style="--y:2024">2024</li><li style="--y:2023"></li>
+        <li style="--y:2022">2022</li><li style="--y:2021"></li><li style="--y:2020">2020</li><li style="--y:2019"></li>
+        <li style="--y:2018">2018</li><li style="--y:2017"></li><li style="--y:2016">2016</li><li style="--y:2015"></li>
+        <li style="--y:2014">2014</li>
+      </ol>
+      <p class="lane-h l1" aria-hidden="true"><span class="pl">praca</span><span class="en">work</span></p>
+      <p class="lane-h l2" aria-hidden="true"><span class="pl">nauka</span><span class="en">study</span></p>
+      <ul class="bars">
+        <li><a class="bar lane1" href="#adtran" data-k="adtran" style="--a:2023.67;--b:2027">Adtran <span class="sr">09.2023 – <span class="pl">obecnie</span><span class="en">now</span></span></a></li>
+        <li><a class="bar lane1" href="#intel" data-k="intel" style="--a:2018.25;--b:2023.62">Intel <span class="sr">04.2018 – 08.2023</span></a></li>
+        <li><a class="bar lane2" href="#edukacja" data-k="wsb" style="--a:2019.5;--b:2021.5">WSB <span class="sr">2019 – 2021</span></a></li>
+        <li><a class="bar lane2" href="#edukacja" data-k="pg" style="--a:2014.7;--b:2019.4">PG <span class="sr">2014 – 2019</span></a></li>
+      </ul>
+    </div>
+    <p class="card-ctx" id="ctx" aria-live="polite"></p>
+  </div>
+</aside>
+
+<!-- ========== PRAWY BOK: indeks na krawędzi ========== -->
+<nav class="tabs" aria-label="Spis treści / Contents">
+  <ol>
+    <li><a href="#dane" data-tab="dane"><span class="pl">Dane</span><span class="en">Details</span></a></li>
+    <li><a href="#sluzba" data-tab="sluzba"><span class="pl">Praca</span><span class="en">Work</span></a></li>
+    <li><a href="#uprawnienia" data-tab="uprawnienia"><span class="pl">Umiejętności</span><span class="en">Skills</span></a></li>
+    <li><button type="button" class="print-btn"><span class="pl">Drukuj</span><span class="en">Print</span></button></li>
+  </ol>
+</nav>
+
+<main class="book" id="tresc">
+
+<!-- ==================== ROZKŁADÓWKA 1 ==================== -->
+<div class="spread" id="dane" data-spread="dane">
+
+  <section class="page p-data" data-ctx="adtran" aria-labelledby="h-name">
+    <p class="run"><span class="pl">Książeczka służby</span><span class="en">Service record book</span></p>
+
+    <p class="kicker"><span class="pl">Dane posiadacza</span><span class="en">Holder's details</span></p>
+    <h1 id="h-name">Adrian Rutkowski</h1>
+    <p class="role">DevOps / Software Engineer</p>
+
+    <div class="idgrid">
+      <figure class="photo">
+        <img src="../wspolne/adrian.jpg" width="297" height="297" alt="Adrian Rutkowski, zdjęcie portretowe / portrait photo">
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="sealc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="55" />
+          <circle cx="60" cy="60" r="33" />
+          <text><textPath href="#sealc">TRÓJMIASTO · GDAŃSK · GDYNIA · SOPOT ·</textPath></text>
+          <path class="anchor" d="M60 40v36M52 47h16M46 66c3 9 9 13 14 13s11-4 14-13M46 66l-3 3M74 66l3 3"/>
+          <circle class="anchor" cx="60" cy="37" r="3.5"/>
+        </svg>
+      </figure>
+
+      <dl class="fields">
+        <div><dt><span class="pl">Stanowisko</span><span class="en">Position</span> <i lang="en" class="pl">/ Position</i><i lang="pl" class="en">/ Stanowisko</i></dt>
+          <dd>Software Engineer, <b>Adtran</b><br><span class="pl">od 09.2023</span><span class="en">since 09.2023</span></dd></div>
+        <div><dt><span class="pl">Wcześniej</span><span class="en">Previously</span> <i lang="en" class="pl">/ Previously</i><i lang="pl" class="en">/ Wcześniej</i></dt>
+          <dd>Infrastructure &amp; DevOps Engineer, <b>Intel</b><br>04.2018 – 08.2023</dd></div>
+        <div><dt><span class="pl">Port macierzysty</span><span class="en">Home port</span> <i lang="en" class="pl">/ Home port</i><i lang="pl" class="en">/ Port macierzysty</i></dt>
+          <dd><span class="pl">Trójmiasto</span><span class="en">Tricity (Gdańsk, Gdynia, Sopot)</span></dd></div>
+        <div><dt><span class="pl">Języki</span><span class="en">Languages</span> <i lang="en" class="pl">/ Languages</i><i lang="pl" class="en">/ Języki</i></dt>
+          <dd><span class="pl">polski (ojczysty), angielski (B2)</span><span class="en">Polish (native), English (B2)</span></dd></div>
+      </dl>
+    </div>
+
+    <dl class="contact">
+      <div><dt>E-mail</dt><dd class="ph">[PLACEHOLDER: e-mail]</dd></div>
+      <div><dt>LinkedIn</dt><dd class="ph">[PLACEHOLDER: LinkedIn]</dd></div>
+      <div><dt>GitHub</dt><dd class="ph">[PLACEHOLDER: GitHub]</dd></div>
+    </dl>
+
+
+    <p class="mrz" aria-hidden="true">CV&lt;POL&lt;RUTKOWSKI&lt;&lt;ADRIAN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>DEVOPS&lt;SOFTWARE&lt;ENGINEER&lt;&lt;GDANSK&lt;&lt;2018</p>
+    <p class="folio">1</p>
+  </section>
+
+  <section class="page p-about" data-ctx="" aria-labelledby="h-about">
+    <p class="run run-r">Adrian Rutkowski</p>
+
+    <p class="kicker"><span class="pl">Uwagi</span><span class="en">Remarks</span></p>
+    <h2 id="h-about"><span class="pl">O mnie</span><span class="en">About</span></h2>
+    <p class="lead">
+      <span class="pl">Od 2018 roku zajmuję się CI/CD, automatyzacją infrastruktury i wydaniami produktu. W Adtranie utrzymuję pipeline'y, organizację w GitHub Enterprise i klaster Kubernetes on-prem, a w repozytoriach zespołu piszę też kod w Pythonie i TypeScript.</span>
+      <span class="en">I have worked on CI/CD, infrastructure automation and product releases since 2018. At Adtran I maintain the pipelines, the GitHub Enterprise organization and an on-prem Kubernetes cluster, and I also write Python and TypeScript code in the team's repositories.</span>
+    </p>
+
+    <div class="howto">
+      <p class="howto-h"><span class="pl">Jak czytać tę książeczkę</span><span class="en">How to read this book</span></p>
+      <p><span class="pl">Strony 3 i 4 to doświadczenie. Na stronach 5 i 6 każda umiejętność ma pieczątkę z poziomem i narzędzia, których dotyczy. Małe numery przy obowiązkach (np. <a class="ref" href="#u01">01</a>) prowadzą do odpowiedniej umiejętności.</span><span class="en">Pages 3 and 4 cover experience. On pages 5 and 6 every skill carries a stamp with its level and the tools it covers. Small numbers next to duties (e.g. <a class="ref" href="#u01">01</a>) lead to the matching skill.</span></p>
+    </div>
+
+    <section id="edukacja" class="edu" data-ctx="pg wsb" aria-labelledby="h-edu">
+      <p class="kicker"><span class="pl">Szkolenie</span><span class="en">Training</span></p>
+      <h2 id="h-edu"><span class="pl">Wykształcenie</span><span class="en">Education</span></h2>
+      <div class="edu-row">
+        <p class="when">2019 – 2021</p>
+        <div>
+          <h3><span class="pl">WSB Gdańsk</span><span class="en">WSB University, Gdańsk</span></h3>
+          <p><span class="pl">Zarządzanie, specjalność: zarządzanie projektami i usługami IT. Magister.</span><span class="en">Management, specialization in IT project and service management. MSc.</span></p>
+        </div>
+      </div>
+      <div class="edu-row">
+        <p class="when">2014 – 2019</p>
+        <div>
+          <h3><span class="pl">Politechnika Gdańska, WETI</span><span class="en">Gdańsk University of Technology, ETI</span></h3>
+          <p><span class="pl">Informatyka. Inżynier.</span><span class="en">Computer Science. BEng.</span></p>
+        </div>
+      </div>
+    </section>
+    <div class="blank" aria-hidden="true"></div>
+    <p class="folio">2</p>
+  </section>
+</div>
+
+<!-- ==================== ROZKŁADÓWKA 2 ==================== -->
+<div class="spread" id="sluzba" data-spread="sluzba">
+
+  <article class="page job" id="adtran" data-ctx="adtran" aria-labelledby="h-adtran">
+    <p class="run"><span class="pl">Książeczka służby</span><span class="en">Service record book</span></p>
+    <p class="kicker"><span class="pl">Zaokrętowania</span><span class="en">Sign-ons</span></p>
+    <h2 class="sec"><span class="pl">Doświadczenie</span><span class="en">Experience</span></h2>
+
+    <header class="job-head">
+      <p class="entry-no"><span class="pl">Wpis</span><span class="en">Entry</span> 2</p>
+      <h3 id="h-adtran">Adtran</h3>
+      <dl class="jf">
+        <div><dt><span class="pl">Stanowisko</span><span class="en">Position</span></dt><dd>Software Engineer</dd></div>
+        <div><dt><span class="pl">Od</span><span class="en">From</span></dt><dd>09.2023</dd></div>
+        <div><dt><span class="pl">Do</span><span class="en">To</span></dt><dd><span class="pl">obecnie</span><span class="en">now</span></dd></div>
+      </dl>
+      <span class="stamp s-date" style="--r:-6deg" aria-hidden="true"><small><span class="pl">zaokrętowano</span><span class="en">signed on</span></small>09.2023</span>
+    </header>
+
+    <p class="job-intro">
+      <span class="pl">Zaczynałem jako DevOps, teraz także development w Pythonie<a class="ref" href="#u02">02</a> i TypeScript<a class="ref" href="#u16">16</a> w repozytoriach zespołu.</span>
+      <span class="en">Started in a pure DevOps role, now also Python<a class="ref" href="#u02">02</a> and TypeScript<a class="ref" href="#u16">16</a> development in the team's repositories.</span>
+    </p>
+    <ul class="duties">
+      <li><span class="pl"><b>CI/CD</b><a class="ref" href="#u01">01</a><a class="ref" href="#u05">05</a>: projektowanie i utrzymanie pipeline'ów, wspólne standardy i shared library. Mniej duplikacji między zespołami i szybszy onboarding.</span><span class="en"><b>CI/CD</b><a class="ref" href="#u01">01</a><a class="ref" href="#u05">05</a>: designing and maintaining pipelines, shared standards and a shared library. Less duplication across teams and faster onboarding.</span></li>
+      <li><span class="pl"><b>GitHub Enterprise Cloud</b><a class="ref" href="#u04">04</a>: administracja organizacji, rulesety (branch protection, wymagane review i status checks, signed commits, strategie merge), uprawnienia zespołów, porządek w repozytoriach.</span><span class="en"><b>GitHub Enterprise Cloud</b><a class="ref" href="#u04">04</a>: organization admin, rulesets (branch protection, required reviews and status checks, signed commits, merge strategies), team permissions, repository hygiene.</span></li>
+      <li><span class="pl"><b>Release produktu</b>: automatyzacja wydań i testów (unit, integration, system, acceptance).</span><span class="en"><b>Product release</b>: release automation and test automation (unit, integration, system, acceptance).</span></li>
+      <li><span class="pl"><b>Kubernetes</b><a class="ref" href="#u08">08</a>: odpowiedzialność za klaster on-prem: lifecycle, capacity, upgrade'y, scheduling, namespace'y dla zespołów.</span><span class="en"><b>Kubernetes</b><a class="ref" href="#u08">08</a>: ownership of an on-prem cluster: lifecycle, capacity, upgrades, scheduling, namespaces for teams.</span></li>
+      <li><span class="pl"><b>Kontenery</b><a class="ref" href="#u07">07</a>: budowa i utrzymanie obrazów dla zespołów, wsparcie orkiestracji.</span><span class="en"><b>Containers</b><a class="ref" href="#u07">07</a>: building and maintaining images for teams, orchestration support.</span></li>
+      <li><span class="pl"><b>IaC</b><a class="ref" href="#u10">10</a><a class="ref" href="#u11">11</a>: CloudFormation, Terraform, Ansible. Deploy end-to-end bez ręcznej pracy i bez configuration drift.</span><span class="en"><b>IaC</b><a class="ref" href="#u10">10</a><a class="ref" href="#u11">11</a>: CloudFormation, Terraform, Ansible. End-to-end deployments with no manual steps and no configuration drift.</span></li>
+      <li><span class="pl"><b>Bezpieczeństwo</b><a class="ref" href="#u06">06</a>: automatyczne skany w pipeline'ach, raporty podatności i compliance, polityki dostępu.</span><span class="en"><b>Security</b><a class="ref" href="#u06">06</a>: automated scans in pipelines, vulnerability and compliance reporting, access policies.</span></li>
+      <li><span class="pl"><b>Monitoring</b><a class="ref" href="#u12">12</a>: logi i metryki (pody, node'y, klaster, chmura), dashboardy dla zespołów, reguły alertów.</span><span class="en"><b>Monitoring</b><a class="ref" href="#u12">12</a>: logs and metrics (pods, nodes, cluster, cloud), per-team dashboards, alerting rules.</span></li>
+      <li><span class="pl"><b>Koszty AWS</b><a class="ref" href="#u09">09</a>: budżety, strategia tagowania, alerty kosztowe, optymalizacja (rightsizing, nieużywane zasoby, savings plans), raporty.</span><span class="en"><b>AWS costs</b><a class="ref" href="#u09">09</a>: budgets, tagging strategy, cost alerts, optimization (rightsizing, unused resources, savings plans), stakeholder reports.</span></li>
+    </ul>
+    <p class="folio">3</p>
+  </article>
+
+  <article class="page job" id="intel" data-ctx="intel" aria-labelledby="h-intel">
+    <p class="run run-r">Adrian Rutkowski</p>
+    <p class="kicker kicker-sp" aria-hidden="true">&nbsp;</p>
+
+    <header class="job-head">
+      <p class="entry-no"><span class="pl">Wpis</span><span class="en">Entry</span> 1</p>
+      <h3 id="h-intel">Intel</h3>
+      <dl class="jf">
+        <div><dt><span class="pl">Stanowisko</span><span class="en">Position</span></dt><dd>Infrastructure &amp; DevOps Engineer</dd></div>
+        <div><dt><span class="pl">Od</span><span class="en">From</span></dt><dd>04.2018</dd></div>
+        <div><dt><span class="pl">Do</span><span class="en">To</span></dt><dd>08.2023</dd></div>
+      </dl>
+      <span class="stamp s-date" style="--r:4deg" aria-hidden="true"><small><span class="pl">zaokrętowano</span><span class="en">signed on</span></small>04.2018</span>
+      <span class="stamp s-date s-off" style="--r:-3deg" aria-hidden="true"><small><span class="pl">wyokrętowano</span><span class="en">signed off</span></small>08.2023</span>
+    </header>
+
+    <ul class="duties">
+      <li><span class="pl">Aplikacje webowe i skrypty w <b>Pythonie i Django</b><a class="ref" href="#u02">02</a><a class="ref" href="#u03">03</a>.</span><span class="en">Web applications and scripts in <b>Python and Django</b><a class="ref" href="#u02">02</a><a class="ref" href="#u03">03</a>.</span></li>
+      <li><span class="pl">Automatyzacja i configuration management w <b>SaltStack</b><a class="ref" href="#u11">11</a>.</span><span class="en">Automation and configuration management with <b>SaltStack</b><a class="ref" href="#u11">11</a>.</span></li>
+      <li><span class="pl">Narzędzia analizy kodu: <b>Coverity, Klocwork, Protex, Snyk, BDBA</b><a class="ref" href="#u06">06</a>.</span><span class="en">Code analysis tooling: <b>Coverity, Klocwork, Protex, Snyk, BDBA</b><a class="ref" href="#u06">06</a>.</span></li>
+      <li><span class="pl">Pipeline'y CI/CD w <b>QuickBuild</b> i <b>GitHub Actions</b><a class="ref" href="#u01">01</a>.</span><span class="en">CI/CD pipelines in <b>QuickBuild</b> and <b>GitHub Actions</b><a class="ref" href="#u01">01</a>.</span></li>
+    </ul>
+
+    <div class="offwatch" id="poza-praca" aria-labelledby="h-off">
+      <p class="kicker"><span class="pl">Poza wachtą</span><span class="en">Off watch</span></p>
+      <h2 id="h-off"><span class="pl">Poza pracą</span><span class="en">Outside work</span></h2>
+      <p><span class="pl">Trening siłowy, taniec towarzyski, planszówki i gry wideo.</span><span class="en">Weight lifting, ballroom dancing, board games and video games.</span></p>
+      <p class="note"><span class="pl">W pracy zespołowej cenię jasną komunikację, odpowiedzialność za swoją część i elastyczność, gdy plany się zmieniają.</span><span class="en">In teamwork I value clear communication, owning my part of the work and flexibility when plans change.</span></p>
+    </div>
+    <div class="blank" aria-hidden="true"></div>
+    <p class="folio">4</p>
+  </article>
+</div>
+
+<!-- ==================== ROZKŁADÓWKA 3 ==================== -->
+<div class="spread" id="uprawnienia" data-spread="uprawnienia">
+
+  <section class="page skills" data-ctx="" aria-labelledby="h-skills">
+    <p class="run"><span class="pl">Książeczka służby</span><span class="en">Service record book</span></p>
+    <p class="kicker"><span class="pl">Świadectwa i uprawnienia</span><span class="en">Certificates and endorsements</span></p>
+    <h2 id="h-skills" class="sec"><span class="pl">Umiejętności i narzędzia</span><span class="en">Skills and tools</span></h2>
+
+    <div class="legend">
+      <p class="legend-note"><span class="pl">Samoocena według tego, co robię bez szukania w dokumentacji. Pieczątka oznacza poziom:</span><span class="en">Self-assessed by what I can do without looking things up. The stamp shows the level:</span></p>
+      <dl>
+        <div><dt><span class="stamp s-lv s-1" style="--r:-3deg"><span class="pl">biegle</span><span class="en">fluent</span></span></dt>
+          <dd><span class="pl">Pracuję tym na co dzień, projektuję rozwiązania i radzę sobie z nietypowymi problemami.</span><span class="en">Daily use; I design solutions and handle unusual problems.</span></dd></div>
+        <div><dt><span class="stamp s-lv s-2" style="--r:2deg"><span class="pl">swobodnie</span><span class="en">proficient</span></span></dt>
+          <dd><span class="pl">Używam regularnie i samodzielnie wykonuję typowe zadania.</span><span class="en">Regular use; I handle typical tasks on my own.</span></dd></div>
+        <div><dt><span class="stamp s-lv s-3" style="--r:-1deg"><span class="pl">podstawy</span><span class="en">basic</span></span></dt>
+          <dd><span class="pl">Rozumiem kod i wprowadzam proste zmiany.</span><span class="en">I can read the code and make simple changes.</span></dd></div>
+      </dl>
+    </div>
+
+    <ol class="rows">
+      <li class="row" id="u01" data-jobs="adtran intel" data-lv="1" style="--r:-4deg">
+        <span class="no">01</span>
+        <div class="what"><h3>CI/CD</h3>
+          <ul class="tools">
+            <li><img src="logos/jenkins.svg" alt="">Jenkins</li>
+            <li><img src="logos/githubactions.svg" alt="">GitHub Actions</li>
+            <li><img src="logos/quickbuild.svg" alt="">QuickBuild</li>
+            <li><img src="logos/jfrog.svg" alt="">Artifactory</li>
+          </ul>
+          <p class="where"><a href="#adtran">Adtran</a> <a href="#intel">Intel</a></p></div>
+        <span class="stamp s-lv s-1"><span class="pl">biegle</span><span class="en">fluent</span></span>
+      </li>
+      <li class="row" id="u02" data-jobs="adtran intel" data-lv="1" style="--r:3deg">
+        <span class="no">02</span>
+        <div class="what"><h3>Python</h3>
+          <ul class="tools"><li><img src="logos/python.svg" alt="">Python</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a> <a href="#intel">Intel</a></p></div>
+        <span class="stamp s-lv s-1"><span class="pl">biegle</span><span class="en">fluent</span></span>
+      </li>
+      <li class="row" id="u03" data-jobs="intel" data-lv="1" style="--r:-2deg">
+        <span class="no">03</span>
+        <div class="what"><h3>Django</h3>
+          <ul class="tools"><li><img src="logos/django.svg" alt="">Django</li></ul>
+          <p class="where"><a href="#intel">Intel</a></p></div>
+        <span class="stamp s-lv s-1"><span class="pl">biegle</span><span class="en">fluent</span></span>
+      </li>
+      <li class="row" id="u04" data-jobs="adtran" data-lv="2" style="--r:5deg">
+        <span class="no">04</span>
+        <div class="what"><h3>GitHub Enterprise</h3>
+          <ul class="tools"><li><img src="logos/github.svg" alt="">GitHub</li><li><img src="logos/git.svg" alt="">Git</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u05" data-jobs="adtran" data-lv="2" style="--r:-3deg">
+        <span class="no">05</span>
+        <div class="what"><h3>Groovy <span class="sub">(Jenkins)</span></h3>
+          <ul class="tools"><li><img src="logos/apachegroovy.svg" alt="">Apache Groovy</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u06" data-jobs="adtran intel" data-lv="2" style="--r:2deg">
+        <span class="no">06</span>
+        <div class="what"><h3><span class="pl">Skanowanie bezpieczeństwa</span><span class="en">Security scanning</span></h3>
+          <ul class="tools">
+            <li><img src="logos/snyk.svg" alt="">Snyk</li>
+            <li><span class="mono" aria-hidden="true">Cv</span>Coverity</li>
+            <li><span class="mono" aria-hidden="true">Kw</span>Klocwork</li>
+            <li><span class="mono" aria-hidden="true">Px</span>Protex</li>
+            <li><img src="logos/blackduck.svg" alt="">BDBA</li>
+          </ul>
+          <p class="where"><a href="#adtran">Adtran</a> <a href="#intel">Intel</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u07" data-jobs="adtran" data-lv="2" style="--r:-5deg">
+        <span class="no">07</span>
+        <div class="what"><h3>Docker</h3>
+          <ul class="tools"><li><img src="logos/docker.svg" alt="">Docker</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u08" data-jobs="adtran" data-lv="2" style="--r:3deg">
+        <span class="no">08</span>
+        <div class="what"><h3>Kubernetes</h3>
+          <ul class="tools"><li><img src="logos/kubernetes.svg" alt="">Kubernetes</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a> <span class="pl">(klaster on-prem)</span><span class="en">(on-prem cluster)</span></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+    </ol>
+    <p class="folio">5</p>
+  </section>
+
+  <section class="page skills skills-2" data-ctx="" aria-label="Umiejętności, ciąg dalszy / Skills, continued">
+    <p class="run run-r">Adrian Rutkowski</p>
+    <p class="kicker"><span class="pl">ciąg dalszy</span><span class="en">continued</span></p>
+
+    <ol class="rows" start="9">
+      <li class="row" id="u09" data-jobs="adtran" data-lv="2" style="--r:-2deg">
+        <span class="no">09</span>
+        <div class="what"><h3>AWS</h3>
+          <ul class="tools"><li><img src="logos/amazonwebservices.svg" alt="">Amazon Web Services</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a> <span class="pl">(także koszty i budżety)</span><span class="en">(incl. costs and budgets)</span></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u10" data-jobs="adtran" data-lv="2" style="--r:4deg">
+        <span class="no">10</span>
+        <div class="what"><h3>Terraform / CloudFormation</h3>
+          <ul class="tools"><li><img src="logos/terraform.svg" alt="">Terraform</li><li><img src="logos/cloudformation.svg" alt="">CloudFormation</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u11" data-jobs="adtran intel" data-lv="2" style="--r:-4deg">
+        <span class="no">11</span>
+        <div class="what"><h3>Ansible / SaltStack</h3>
+          <ul class="tools"><li><img src="logos/ansible.svg" alt="">Ansible</li><li><img src="logos/saltproject.svg" alt="">SaltStack</li><li class="rel"><img src="logos/vagrant.svg" alt="">Vagrant</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a> <a href="#intel">Intel</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u12" data-jobs="adtran" data-lv="2" style="--r:2deg">
+        <span class="no">12</span>
+        <div class="what"><h3><span class="pl">Monitoring i logi</span><span class="en">Monitoring and logs</span></h3>
+          <ul class="tools"><li><img src="logos/grafana.svg" alt="">Grafana</li><li><img src="logos/prometheus.svg" alt="">Prometheus</li><li><img src="logos/elasticsearch.svg" alt="">Elasticsearch</li><li><img src="logos/kibana.svg" alt="">Kibana</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a></p></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u13" data-jobs="" data-lv="2" style="--r:-3deg">
+        <span class="no">13</span>
+        <div class="what"><h3>SQL</h3>
+          <ul class="tools"><li><img src="logos/mysql.svg" alt="">MySQL</li></ul></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u14" data-jobs="" data-lv="2" style="--r:5deg">
+        <span class="no">14</span>
+        <div class="what"><h3>HTML / CSS / JS</h3></div>
+        <span class="stamp s-lv s-2"><span class="pl">swobodnie</span><span class="en">proficient</span></span>
+      </li>
+      <li class="row" id="u15" data-jobs="" data-lv="3" style="--r:-2deg">
+        <span class="no">15</span>
+        <div class="what"><h3>Bash</h3>
+          <ul class="tools"><li><img src="logos/gnubash.svg" alt="">GNU Bash</li></ul></div>
+        <span class="stamp s-lv s-3"><span class="pl">podstawy</span><span class="en">basic</span></span>
+      </li>
+      <li class="row" id="u16" data-jobs="adtran" data-lv="3" style="--r:3deg">
+        <span class="no">16</span>
+        <div class="what"><h3>TypeScript / Angular</h3>
+          <ul class="tools"><li><img src="logos/typescript.svg" alt="">TypeScript</li><li><img src="logos/angular.svg" alt="">Angular</li></ul>
+          <p class="where"><a href="#adtran">Adtran</a></p></div>
+        <span class="stamp s-lv s-3"><span class="pl">podstawy</span><span class="en">basic</span></span>
+      </li>
+    </ol>
+
+    <div class="daily">
+      <p><span class="pl">Na co dzień także</span><span class="en">Also used daily</span></p>
+      <ul class="tools"><li><img src="logos/pycharm.svg" alt="">PyCharm</li><li><img src="logos/jira.svg" alt="">Jira</li></ul>
+    </div>
+    <div class="blank" aria-hidden="true"></div>
+    <p class="folio">6</p>
+  </section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <p>© <span id="year">2026</span> Adrian Rutkowski</p>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
